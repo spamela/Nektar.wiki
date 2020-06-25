@@ -42,10 +42,20 @@ And also you can play with the accuracy by increasing the polynomial order of th
 
 
 ### Installing Nektar++ on Ubuntu-bionic from source
-Trying this instead of Marconi, let's see.
+Instead of Marconi, installed on a Ubuntu VM at STFC.<br/>
 Pre-requisite packages:
 
 ```
 sudo apt-get install cmake flex libscotch-dev libboost-dev libblas-dev liblapack-dev
 ```
+And then the basic instructions from the web-page work!
 
+```
+git clone http://gitlab.nektar.info/nektar/nektar.git nektar++
+cd nektar++
+mkdir build
+cd build
+cmake ../
+make
+make install
+```
