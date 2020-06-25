@@ -15,4 +15,37 @@ sudo echo "deb http://www.nektar.info/ubuntu-bionic bionic contrib" > /etc/apt/s
 sudo apt-get update
 sudo apt-get install nektar++
 ``` 
+Running the tutorials is fun. Try changing the advection example with a vortex. In the file `ADR_conditions.xml`, change the boundary conditions to zero and the velocity conditions to a vortex
+
+```
+<BOUNDARYCONDITIONS>
+  <REGION REF="0">
+    <D VAR="u" VALUE="0.0" />
+  </REGION>
+  <REGION REF="1">
+    <P VAR="u" VALUE="[3]" />
+  </REGION>
+  <REGION REF="2">
+    <D VAR="u" VALUE="0.0" />
+  </REGION>
+  <REGION REF="3">
+    <P VAR="u" VALUE="[1]" />
+  </REGION>
+</BOUNDARYCONDITIONS>
+        
+<FUNCTION NAME="AdvectionVelocity">
+  <E VAR="Vx" VALUE="advx * (x^2 + y^2)^0.5 * sin(atan2(y,x))" />
+  <E VAR="Vy" VALUE="-advx * (x^2 + y^2)^0.5 * cos(atan2(y,x))" />
+</FUNCTION>
+```
+And also you can play with the accuracy by increasing the polynomial order of the spectral elements (did up to 20).
+
+
+### Installing Nektar++ on Ubuntu-bionic from source
+Trying this instead of Marconi, let's see.
+Pre-requisite of packages:
+
+```
+sudo apt-get install cmake flex libscotch-dev
+```
 
