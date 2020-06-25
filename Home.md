@@ -59,3 +59,4 @@ cmake ../
 make
 make install
 ```
+Did the vortex test above and it works fine.
