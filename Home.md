@@ -1,21 +1,20 @@
-Work-logs for Stan's Nektar++ exploration...
+Exploring Nektar++ for tokamak modelling within Excalibur project at CCFE...
 
-### Installing Nektar++
-Tried installing on Marconi-Cineca, but does not work.<br/>
-Seems to be missing some libraries for compilers.<br/>
-Need to get to grips with CMake a bit more to solve the issue.
+### Basic Info and Goals
+Working within the Excalibur project, to explore capability of Nektar++ for tokamak modelling, particularly Nekmesh for 3D tokamak grids.<br/>
+Main investigators are S.Pamela [stanislas.pamela@ukaea.uk] and E.Threlfall [ed.threlfall@ukaea.uk]<br/>
+Main Excalibur contact: W.Arter [wayne.arter@ukaea.uk]<br/>
+Main Nektar++ contact: D.Moxey [d.moxey@exeter.ac.uk] (Nekmesh expert)<br/>
 
-<br/>
-Installed on a VM on the STFC cloud, using Ubuntu-Bionic.<br/>
-Don't follow all the steps from the Nektar++ manual, some of them are unnecessary and broken.<br/>
-To install, do
+### Installing Nektar++ as packaged version
+To install packaged version, do
 
 ``` 
 sudo echo "deb http://www.nektar.info/ubuntu-bionic bionic contrib" > /etc/apt/sources.list.d/nektar.list
 sudo apt-get update
 sudo apt-get install nektar++
 ``` 
-Running the tutorials is fun. Try changing the advection example with a vortex. In the file `ADR_conditions.xml`, change the boundary conditions to zero and the velocity conditions to a vortex
+Run the tutorials. Try changing the advection example with a vortex. In the file `ADR_conditions.xml`, change the boundary conditions to zero and the velocity conditions to a vortex
 
 ```
 <BOUNDARYCONDITIONS>
@@ -38,17 +37,18 @@ Running the tutorials is fun. Try changing the advection example with a vortex. 
   <E VAR="Vy" VALUE="-advx * (x^2 + y^2)^0.5 * cos(atan2(y,x))" />
 </FUNCTION>
 ```
-And also you can play with the accuracy by increasing the polynomial order of the spectral elements (did up to 20).
+And also you can play with the accuracy by increasing the polynomial order of the spectral elements. Did up to p=20, but for that case, h-refinement is clearly needed.
 
 
 ### Installing Nektar++ on Ubuntu-bionic from source
-Instead of Marconi, installed on a Ubuntu VM at STFC.<br/>
+Installed sequential Nektar++ on a VM on the STFC cloud, using Ubuntu-Bionic.<br/>
+However, MPI version does not compile on VMs due to memory access (probably due to virtual nature of RAM on VMs).<br/>
 Pre-requisite packages:
 
 ```
 sudo apt-get install cmake flex libscotch-dev libboost-dev libblas-dev liblapack-dev
 ```
-And then the basic instructions from the web-page work!
+And then the basic instructions from the web-page work:
 
 ```
 git clone http://gitlab.nektar.info/nektar/nektar.git nektar++
@@ -59,4 +59,47 @@ cmake ../
 make
 make install
 ```
-Did the vortex test above and it works fine.
+
+### Installing on Marconi-Cineca
+MPI version compiles and runs fine on Marconi.<br/>
+Modules required (eg. in your .bashrc and SLURM job.scripts).<br/>
+
+```
+module purge
+module load profile/archive
+module load gnuplot
+module load intel/pe-xe-2018--binary intelmpi/2018--binary \
+        mkl/2018--binary \
+        zlib/1.2.8--gnu--6.1.0 \
+        szip/2.1--gnu--6.1.0 \
+        fftw \
+        hdf5/1.8.18--intelmpi--2018--binary \
+        lapack/3.8.0--intel--pe-xe-2018--binary \
+        blas/3.8.0--intel--pe-xe-2018--binary \
+        cmake \
+        boost/1.66.0--intelmpi--2018--binary \
+        petsc/3.8.3--intelmpi--2018--binary
+```
+
+CMake command line before compiling:<br/>
+
+```
+export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/spamela/Nektar++/scotch_5.1/
+
+cmake -DNEKTAR_USE_MESHGEN=ON -DNEKTAR_USE_MPI=ON -DNEKTAR_USE_HDF5=ON -DCMAKE_C_COMPILER=mpiicc -DCMAKE_CXX_COMPILER=mpiicpc -DCMAKE_Fortran_COMPILER=mpiifort -DCMAKE_PREFIX_PATH=/cineca/prod/opt/libraries/zlib/1.2.8/gnu--6.1.0/lib/ ../
+```
+
+Compiling with threads: BE CAREFUL! Don't do a <code>make -j<code/> without specifying the number of threads, this will piss off the HPC-support at Cineca, because Nektar++ takes about 1h to compile, and it slows down the login nodes. Do it with 3-4 threads max:<br/>
+
+```
+make -j 4
+make -j 4 install
+```
+
+If you want verbose, you'll need to add the flag <code>VERBOSE=1<code/> or <code>VERBOSE=2<code/> when doing <code>make<code/>.<br/>
+Important note: there seems to be a file that causes issues when compiling:<br/>
+<code>library/SolverUtils/Filters/FilterAeroForces.cpp<code/><br/>
+For some reason one of the loop variables is ill-defined, but I did not understand why. The easy solution is to replace all j-loops
+<code>for(j = 0; j < whatever; j++ )<code/><br/>
+with a well-declared j variable:<br/>
+<code>for(int j = 0; j < whatever; j++ )<code/><br/>
