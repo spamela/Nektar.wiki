@@ -85,6 +85,7 @@ You will also need to install Scotch before Nektar++, and export the path to be 
 ```
 export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/Nektar++/scotch_5.1/
 ```
+Note this require also the parallel Scotch version <code>ptscotch</code>.<br/>
 
 Then, CMake command line before compiling inside your Nektar++ build directory:<br/>
 
