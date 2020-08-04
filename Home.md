@@ -90,6 +90,10 @@ Note this require also the parallel Scotch version <code>ptscotch</code>.<br/>
 Then, CMake command line before compiling inside your Nektar++ build directory:<br/>
 
 ```
+git clone http://gitlab.nektar.info/nektar/nektar.git nektar++
+cd nektar++/
+mkdir build
+cd build/
 cmake -DNEKTAR_USE_MESHGEN=ON -DNEKTAR_USE_MPI=ON -DNEKTAR_USE_HDF5=ON -DCMAKE_C_COMPILER=mpiicc -DCMAKE_CXX_COMPILER=mpiicpc -DCMAKE_Fortran_COMPILER=mpiifort -DCMAKE_PREFIX_PATH=/cineca/prod/opt/libraries/zlib/1.2.8/gnu--6.1.0/lib/ ../
 ```
 
