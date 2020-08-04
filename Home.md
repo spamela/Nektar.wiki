@@ -99,7 +99,8 @@ make -j 4 install
 If you want verbose, you'll need to add the flag <code>VERBOSE=1</code> or <code>VERBOSE=2</code> when doing <code>make</code>.<br/>
 Important note: there seems to be a file that causes issues when compiling:<br/>
 <code>library/SolverUtils/Filters/FilterAeroForces.cpp</code><br/>
-For some reason one of the loop variables is ill-defined, but I did not understand why. The easy solution is to replace all j-loops
+For some reason one of the loop variables is ill-defined, but I did not understand why.<br/>
+The easy solution is to replace all j-loops<br/>
 <code>for(j = 0; j < whatever; j++ )</code><br/>
 with a well-declared j variable:<br/>
 <code>for(int j = 0; j < whatever; j++ )</code><br/>
