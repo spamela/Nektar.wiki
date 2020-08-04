@@ -158,8 +158,6 @@ Example SLURM script to send a job (here for the Taylor-Green vortex):
 # #SBATCH --qos=skl_qos_fuabprod
 
 ### Set environment
-export OMP_NUM_THREADS=1
-
 module purge
 module load profile/archive
 module load gnuplot
@@ -175,6 +173,7 @@ module load intel/pe-xe-2018--binary intelmpi/2018--binary \
         boost/1.66.0--intelmpi--2018--binary
 
 export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/Nektar++/scotch_5.1
+export OMP_NUM_THREADS=1
 
 # Launch the parallel job
 mpirun /marconi_work/FUA34_ELM-UK/Nektar++/nektar++/build/dist/bin/IncNavierStokesSolver TGV64_mesh.xml TGV64_conditions.xml > output_file
