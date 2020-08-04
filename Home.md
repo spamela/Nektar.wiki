@@ -112,6 +112,8 @@ The easy solution is to replace all j-loops<br/>
 <code>for(j = 0; j < whatever; j++ )</code><br/>
 with a well-declared j variable:<br/>
 <code>for(int j = 0; j < whatever; j++ )</code><br/>
+A properly modified file can be found here:<br/>
+https://raw.githubusercontent.com/spamela/Nektar/master/FilterAeroForces.cpp<br/>
 
 ### Installed version on Marconi
 The distribution of Nektar is available in Stan's project directory:
