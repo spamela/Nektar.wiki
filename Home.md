@@ -119,7 +119,7 @@ https://raw.githubusercontent.com/spamela/Nektar/master/FilterAeroForces.cpp<br/
 The distribution of Nektar is available in Stan's project directory:
 
 ```
-
+/marconi_work/FUA34_ELM-UK/Nektar++/nektar++/build/dist/
 ```
 
 ### Running in parallel
