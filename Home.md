@@ -120,3 +120,14 @@ The distribution of Nektar is available in Stan's project directory:
 
 ```
 
+### Running in parallel
+Be careful which case you try to run. For example, the Taylor-Green vortex tutorial doesn't run with MPI as it is, although that is what the tutorial says. In order to run in parallel, the solver used inside Nektar++ needs to use iterative methods, the direct solver being too demanding for most cases. This means you need to comment/remove the solver line that asks for a direct solver, ie. change:
+
+```
+            <I PROPERTY="GlobalSysSoln"         VALUE="DirectMultiLevelStaticCond" />
+```
+to
+
+```
+       <!-- <I PROPERTY="GlobalSysSoln"         VALUE="DirectMultiLevelStaticCond" /> -->
+```
