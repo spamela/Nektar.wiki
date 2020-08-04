@@ -131,3 +131,51 @@ to
 ```
        <!-- <I PROPERTY="GlobalSysSoln"         VALUE="DirectMultiLevelStaticCond" /> -->
 ```
+
+Example SLURM script to send a job (here for the Taylor-Green vortex):
+
+```
+#!/bin/bash --login
+
+# --- PBS job options (name, compute nodes, job time)
+#PBS -N JOREK
+
+# --- select_max=167 
+#PBS -l select=1:ncpus=1:mpiprocs=48
+
+# --- memory per node mem_max=123GB
+# #PBS -l mem=64
+
+# --- Walltime max 24h
+#PBS -l walltime=01:59:00
+
+# --- Replace [budget code] below with your project code (e.g. t01)
+#PBS -A FUA34_ELM-UK
+
+# --- Queue (debug, production, or big-production)
+#SBATCH --partition=skl_fua_dbg
+# #SBATCH --partition=skl_fua_prod
+# #SBATCH --qos=skl_qos_fuabprod
+
+### Set environment
+export OMP_NUM_THREADS=1
+
+module purge
+module load profile/archive
+module load gnuplot
+module load intel/pe-xe-2018--binary intelmpi/2018--binary \
+        mkl/2018--binary \
+        zlib/1.2.8--gnu--6.1.0 \
+        szip/2.1--gnu--6.1.0 \
+        fftw \
+        hdf5/1.8.18--intelmpi--2018--binary \
+        lapack/3.8.0--intel--pe-xe-2018--binary \
+        blas/3.8.0--intel--pe-xe-2018--binary \
+        cmake \
+        boost/1.66.0--intelmpi--2018--binary
+
+export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/Nektar++/scotch_5.1
+
+# Launch the parallel job
+mpirun /marconi_work/FUA34_ELM-UK/Nektar++/nektar++/build/dist/bin/IncNavierStokesSolver TGV64_mesh.xml TGV64_conditions.xml > output_file
+```
