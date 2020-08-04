@@ -80,12 +80,15 @@ module load intel/pe-xe-2018--binary intelmpi/2018--binary \
         boost/1.66.0--intelmpi--2018--binary \
         petsc/3.8.3--intelmpi--2018--binary
 ```
-
-CMake command line before compiling:<br/>
+You will also need to install Scotch before Nektar++, and export the path to be visible when compiling Nektar++:<br/>
 
 ```
-export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/spamela/Nektar++/scotch_5.1/
+export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/Nektar++/scotch_5.1/
+```
 
+Then, CMake command line before compiling inside your Nektar++ build directory:<br/>
+
+```
 cmake -DNEKTAR_USE_MESHGEN=ON -DNEKTAR_USE_MPI=ON -DNEKTAR_USE_HDF5=ON -DCMAKE_C_COMPILER=mpiicc -DCMAKE_CXX_COMPILER=mpiicpc -DCMAKE_Fortran_COMPILER=mpiifort -DCMAKE_PREFIX_PATH=/cineca/prod/opt/libraries/zlib/1.2.8/gnu--6.1.0/lib/ ../
 ```
 
