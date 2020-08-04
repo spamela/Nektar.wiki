@@ -89,17 +89,25 @@ export SCOTCH_HOME=/marconi_work/FUA34_ELM-UK/spamela/Nektar++/scotch_5.1/
 cmake -DNEKTAR_USE_MESHGEN=ON -DNEKTAR_USE_MPI=ON -DNEKTAR_USE_HDF5=ON -DCMAKE_C_COMPILER=mpiicc -DCMAKE_CXX_COMPILER=mpiicpc -DCMAKE_Fortran_COMPILER=mpiifort -DCMAKE_PREFIX_PATH=/cineca/prod/opt/libraries/zlib/1.2.8/gnu--6.1.0/lib/ ../
 ```
 
-Compiling with threads: BE CAREFUL! Don't do a <code>make -j<code/> without specifying the number of threads, this will piss off the HPC-support at Cineca, because Nektar++ takes about 1h to compile, and it slows down the login nodes. Do it with 3-4 threads max:<br/>
+Compiling with threads: BE CAREFUL! Don't do a <code>make -j</code> without specifying the number of threads, this will piss off the HPC-support at Cineca, because Nektar++ takes about 1h to compile, and it slows down the login nodes. Do it with 3-4 threads max:<br/>
 
 ```
 make -j 4
 make -j 4 install
 ```
 
-If you want verbose, you'll need to add the flag <code>VERBOSE=1<code/> or <code>VERBOSE=2<code/> when doing <code>make<code/>.<br/>
+If you want verbose, you'll need to add the flag <code>VERBOSE=1</code> or <code>VERBOSE=2</code> when doing <code>make</code>.<br/>
 Important note: there seems to be a file that causes issues when compiling:<br/>
-<code>library/SolverUtils/Filters/FilterAeroForces.cpp<code/><br/>
+<code>library/SolverUtils/Filters/FilterAeroForces.cpp</code><br/>
 For some reason one of the loop variables is ill-defined, but I did not understand why. The easy solution is to replace all j-loops
-<code>for(j = 0; j < whatever; j++ )<code/><br/>
+<code>for(j = 0; j < whatever; j++ )</code><br/>
 with a well-declared j variable:<br/>
-<code>for(int j = 0; j < whatever; j++ )<code/><br/>
+<code>for(int j = 0; j < whatever; j++ )</code><br/>
+
+### Installed version on Marconi
+The distribution of Nektar is available in Stan's project directory:
+
+```
+
+```
+
