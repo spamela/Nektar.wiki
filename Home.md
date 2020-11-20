@@ -1,5 +1,5 @@
 Exploring Nektar++ for tokamak modelling within Excalibur project at CCFE...
-For the GMSH Progress logs, see here: [GMSH_progress_logs]
+For the GMSH Progress logs, see here: [GMSH progress logs](GMSH progress logs)
 
 ### Basic Info and Goals
 Working within the Excalibur project, to explore capability of Nektar++ for tokamak modelling, particularly Nekmesh for 3D tokamak grids.<br/>
