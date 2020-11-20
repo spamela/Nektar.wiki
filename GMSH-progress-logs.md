@@ -29,3 +29,5 @@ which you can build using the commands
 gmsh iter_with_surfaces.geo -2 -o iter_grid.msh
 gmsh iter_with_surfaces.geo -2 -o iter_grid.vtk
 ```
+which gives the following when viewed in vtk:
+<img src="https://github.com/spamela/Nektar/blob/master/iter_gmsh.png" width="400">
