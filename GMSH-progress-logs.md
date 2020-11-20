@@ -15,3 +15,7 @@ cmake ../ -DCMAKE_INSTALL_PREFIX=/location/of/gmsh-4.7.1-source/install
 make
 make install
 ```
+
+Once you have this, tutorials from GMSH are very useful to understand how grids are built:<br/>
+https://gitlab.onelab.info/gmsh/gmsh/-/tree/master/tutorial <br/>
+
