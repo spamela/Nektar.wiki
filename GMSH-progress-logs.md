@@ -19,3 +19,13 @@ make install
 Once you have this, tutorials from GMSH are very useful to understand how grids are built:<br/>
 https://gitlab.onelab.info/gmsh/gmsh/-/tree/master/tutorial <br/>
 
+
+# Building a mesh for ITER
+You can find an easy example of a geometry in the two files
+https://github.com/spamela/Nektar/blob/master/iter_with_square.geo<br/>
+https://github.com/spamela/Nektar/blob/master/iter_with_surfaces.geo<br/>
+which you can build using the commands
+```
+gmsh iter_with_surfaces.geo -2 -o iter_grid.msh
+gmsh iter_with_surfaces.geo -2 -o iter_grid.vtk
+```
