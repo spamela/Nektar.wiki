@@ -30,3 +30,20 @@ gmsh iter_with_surfaces.geo -2 -o iter_grid.vtk
 ```
 which gives the following when viewed in vtk:<br/>
 <img src="https://github.com/spamela/Nektar/blob/master/iter_gmsh.png" width="400">
+
+
+# Auto-generation scripts
+Developed some scripts to automatically generate a gmsh <code>.geo</code> file based on an input EQDSK file.<br/>
+This can be done with the files:
+https://github.com/spamela/Nektar/blob/master/convert_eqdsk2gmsh.py<br/>
+https://github.com/spamela/Nektar/blob/master/iter.eqdsk<br/>
+https://github.com/spamela/Nektar/blob/master/jet.eqdsk<br/>
+https://github.com/spamela/Nektar/blob/master/mast-u.eqdsk<br/>
+by running, for example
+```
+./convert_eqdsk2gmsh.py mast-u.eqdsk mast-u.geo
+gmsh mast-u.geo -2 -o mast-u.msh
+gmsh mast-u.geo -2 -o mast-u.vtk
+```
+The resulting vtk files should give something like this in Paraview<br/>
+<img src="https://github.com/spamela/Nektar/blob/master/mast_jet_iter_gmsh.png" width="900">
