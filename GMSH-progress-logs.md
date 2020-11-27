@@ -45,5 +45,11 @@ by running, for example
 gmsh mast-u.geo -2 -o mast-u.msh
 gmsh mast-u.geo -2 -o mast-u.vtk
 ```
-The resulting vtk files should give something like this in Paraview<br/>
+The resulting <code>.vtk</code> files should give something like this in Paraview<br/>
 <img src="https://github.com/spamela/Nektar/blob/master/mast_jet_iter_gmsh.png" width="700">
+<br/>
+There are a few input parameters that are, at the moment, just hard-coded in the <code>convert_eqdsk2gmsh.py</code> script, for example:<br/>
+- the spatial resolution of the three regions of the SOL, the separatrix, and the core plasma<br/>
+- the location of the limit between the core plasma and the edge plasma<br/>
+but these can eventually easily be extracted once these scripts are generalised to give the user more flexibility...
+
