@@ -46,4 +46,4 @@ gmsh mast-u.geo -2 -o mast-u.msh
 gmsh mast-u.geo -2 -o mast-u.vtk
 ```
 The resulting vtk files should give something like this in Paraview<br/>
-<img src="https://github.com/spamela/Nektar/blob/master/mast_jet_iter_gmsh.png" width="900">
+<img src="https://github.com/spamela/Nektar/blob/master/mast_jet_iter_gmsh.png" width="700">
