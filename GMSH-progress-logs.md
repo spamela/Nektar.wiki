@@ -34,7 +34,7 @@ which gives the following when viewed in vtk:<br/>
 
 # Auto-generation scripts
 Developed some scripts to automatically generate a gmsh <code>.geo</code> file based on an input EQDSK file.<br/>
-This can be done with the files:
+This can be done with the files:<br/>
 https://github.com/spamela/Nektar/blob/master/convert_eqdsk2gmsh.py<br/>
 https://github.com/spamela/Nektar/blob/master/iter.eqdsk<br/>
 https://github.com/spamela/Nektar/blob/master/jet.eqdsk<br/>
